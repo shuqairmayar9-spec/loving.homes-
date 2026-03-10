@@ -1,0 +1,214 @@
+/* إعادة ضبط بعض التنسيقات الأساسية لجميع العناصر */
+* {
+    margin: 0;             /* إزالة أي هوامش افتراضية */
+    padding: 0;            /* إزالة أي حشوات افتراضية */
+    box-sizing: border-box;/* حساب الحشوات داخل الحجم */
+    font-family: Arial, sans-serif; /* الخط الأساسي لجميع العناصر */
+}
+
+/* تنسيق جسم الصفحة */
+body {
+    background-color: #fff7e9; /* لون خلفية فاتح */
+    color: #333;               /* لون النص الأساسي */
+    line-height: 1.6;          /* ارتفاع السطر لتسهيل القراءة */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* خلفية زرقاء */
+    color: wheat;              /* لون النص */
+    padding: 20px;             /* حشوة داخلية */
+    text-align: center;        /* محاذاة النص في الوسط */
+}
+
+header h1 {
+    margin-bottom: 10px;       /* مسافة تحت العنوان */
+}
+
+/* تنسيق قائمة التنقل */
+nav {
+    display: flex;             /* ترتيب العناصر أفقيًا */
+    flex-wrap: wrap;           /* السماح بالانكسار عند صغر الشاشة */
+    justify-content: center;   /* توزيع الأزرار في الوسط */
+    gap: 10px;                 /* المسافة بين الأزرار */
+}
+
+nav button {
+    background-color: #00b4d8; /* لون خلفية الزر */
+    border: none;              /* إزالة الحدود الافتراضية */
+    color: wheat;              /* لون النص */
+    padding: 10px 20px;        /* حشوة داخل الزر */
+    cursor: pointer;           /* تغيير المؤشر عند المرور */
+    border-radius: 5px;        /* تدوير زوايا الزر */
+    transition: 0.3s;          /* تأثير سلس عند تغيير اللون */
+}
+
+nav button:hover {
+    background-color: #0096c7; /* تغيير لون الزر عند المرور */
+}
+
+/* محتوى الصفحة الرئيسي */
+main {
+    padding: 20px;
+}
+
+/* قسم الهيرو (Hero) */
+.hero {
+    text-align: center;
+    padding: 40px 20px;                    /* حشوة داخلية */
+    background-image: url('dog-hotel.jpg'); /* صورة خلفية للهيرو */
+    background-size: cover;                /* تغطية الخلفية بالكامل */
+    color: #333;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* أزرار الهيرو */
+.hero button {
+    padding: 15px 30px;                    /* حجم الزر */
+    margin-top: 20px;
+    background-color: #ffb703;             /* لون الخلفية الأصفر */
+    color: #fff;                           /* لون النص */
+    border: none;                          /* إزالة الحدود */
+    border-radius: 8px;                    /* تدوير الزوايا */
+    cursor: pointer;                       /* تغيير المؤشر عند المرور */
+    font-size: 16px;
+}
+
+.hero button:hover {
+    background-color: #fb8500; /* لون مختلف عند المرور */
+}
+
+/* تنسيق الأقسام */
+section {
+    margin-bottom: 30px; /* مسافة بين الأقسام */
+}
+
+/* قوائم */
+ul {
+    list-style-type: disc; /* نقاط للقوائم */
+    margin-left: 20px;     /* مسافة من اليسار */
+}
+
+/* تذييل الصفحة */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #0077b6; /* لون الخلفية */
+    color: #fff;               /* لون النص */
+}
+
+/* جدول الحزم */
+table {
+    width: 100%;               /* عرض كامل */
+    border-collapse: collapse; /* إزالة الفراغات بين الخلايا */
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid #333;   /* حدود للخلايا */
+}
+
+th, td {
+    padding: 10px;             /* حشوة داخل الخلايا */
+    text-align: center;        /* محاذاة النص للوسط */
+}
+
+th {
+    background-color: #00b4d8; /* خلفية رأس الجدول */
+    color: #fff;               /* لون النص */
+}
+
+/* تنسيق النماذج */
+form {
+    max-width: 500px;       /* الحد الأقصى للعرض */
+    margin: auto;            /* توسيط النموذج */
+    background-color: #caf0f8; /* لون خلفية خفيف */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+form input, form select, form textarea {
+    width: 100%;            /* عرض كامل للحقول */
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #333;
+}
+
+form button {
+    background-color: #0077b6; /* لون الزر */
+    color: #fff;               /* لون النص */
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+form button:hover {
+    background-color: #0096c7; /* تغيير اللون عند المرور */
+}
+
+/* استجابة للجوال */
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column; /* ترتيب الأزرار عموديًا */
+    }
+
+    .hero {
+        padding: 20px 10px; /* تقليل الحشوة */
+    }
+}
+
+/* الهيرو الأساسي */
+.hero{
+    text-align: center;
+    padding: 40px;
+}
+
+/* اللوجو الرئيسي */
+.main-logo{
+    width: 400px;   /* حجم الصورة */
+    max-width: 80%; /* الحد الأقصى بالنسبة للشاشة */
+    display: block;
+    margin: 20px auto; /* توسيط الصورة */
+}
+
+/* تأثير ظهور الصفحة */
+body{
+    opacity: 0;                    /* البداية مخفية */
+    transition: opacity 0.5s ease; /* تأثير سلس عند الظهور */
+}
+
+body.show{
+    opacity: 1;                    /* ظهور الجسم */
+}
+
+/* تحديث لون الرأس */
+header {
+    background-color: #0077be; /* اللون الأزرق */
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* شريط الوصولية (Accessibility) */
+.accessibility-bar {
+    margin-bottom: 20px;
+    direction: rtl; /* اتجاه النص من اليمين لليسار */
+}
+
+.accessibility-bar button {
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+    padding: 5px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.accessibility-bar button:hover {
+    background-color: #f0f0f0;
+}

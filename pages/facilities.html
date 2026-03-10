@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- تعريف نوع الصفحة بأنها HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم جميع الحروف واللغات -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- يجعل الموقع متجاوب مع الهاتف والأجهزة المختلفة -->
+
+<title>لوفينغ هومز - المعرض</title>
+<!-- عنوان الصفحة الذي يظهر في المتصفح -->
+
+<style>
+
+/* تنسيق الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة المسافات الخارجية */
+    padding: 0; /* إزالة المسافات الداخلية */
+    line-height: 1.6; /* المسافة بين السطور */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* مسافة داخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق أزرار القائمة */
+nav button {
+    margin: 5px; /* المسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر عند المرور */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* تدوير الحواف */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* حركة عند التفاعل */
+}
+
+/* تأثير عند مرور الماوس على الزر */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* تنسيق المحتوى الرئيسي */
+main {
+    text-align: center; /* توسيط المحتوى */
+    padding: 10px;
+    transition: transform 0.3s; /* تأثير التكبير والتصغير */
+}
+
+/* تنسيق أدوات التحكم */
+.tools {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند مرور الماوس على الأزرار */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* تنسيق معرض الصور */
+.gallery {
+    display: flex; /* عرض الصور بجانب بعضها */
+    flex-wrap: wrap; /* الانتقال لسطر جديد عند الحاجة */
+    gap: 15px; /* المسافة بين الصور */
+    justify-content: center; /* توسيط الصور */
+    margin: 20px 0;
+}
+
+/* تنسيق الصور داخل المعرض */
+.gallery img {
+    width: 300px; /* عرض الصورة */
+    border-radius: 10px; /* تدوير الحواف */
+    cursor: pointer; /* تغيير المؤشر */
+    transition: 0.3s;
+}
+
+/* تكبير الصورة قليلاً عند مرور الماوس */
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* تنسيق التذييل */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0077b6;
+    color: wheat;
+    margin-top: 30px;
+}
+
+/* نافذة عرض الصورة الكبيرة */
+.modal {
+    display: none; /* مخفية افتراضياً */
+    position: fixed; /* ثابتة فوق الصفحة */
+    z-index: 100; /* فوق جميع العناصر */
+    left: 0;
+    top: 0;
+    width: 100%; /* عرض الشاشة */
+    height: 100%; /* ارتفاع الشاشة */
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8); /* خلفية داكنة شفافة */
+}
+
+/* الصورة داخل النافذة */
+.modal-content {
+    margin: 10% auto;
+    display: block;
+    max-width: 90%;
+}
+
+/* زر إغلاق الصورة */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>لوفينغ هومز - المعرض</h1>
+    <!-- عنوان الصفحة -->
+
+    <nav>
+        <!-- أزرار التنقل بين صفحات الموقع -->
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- أدوات تفاعلية للموقع -->
+<div class="tools">
+    <button onclick="zoomIn()">تكبير المحتوى</button>
+    <button onclick="zoomOut()">تصغير المحتوى</button>
+    <button onclick="readText()">اقرأ النص</button>
+    <button onclick="toggleLang()">English/العربية</button>
+</div>
+
+<hr>
+
+<!-- محتوى الصفحة -->
+<main id="mainContent">
+
+    <h2>فيديو عن الفندق</h2>
+
+    <!-- فيديو تعريفي عن الفندق -->
+    <video width="400" controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <h2>صور فندق الكلاب</h2>
+
+    <!-- معرض الصور -->
+    <div class="gallery">
+        <img src="dog1.webp" alt="كلب 1" onclick="openModal(this.src)">
+        <img src="dog2.webp" alt="كلب 2" onclick="openModal(this.src)">
+        <img src="dog3.webp" alt="كلب 3" onclick="openModal(this.src)">
+        <img src="dog4.webp" alt="كلب 4" onclick="openModal(this.src)">
+    </div>
+
+</main>
+
+<!-- نافذة عرض الصورة الكبيرة -->
+<div id="myModal" class="modal">
+
+    <!-- زر إغلاق الصورة -->
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <!-- الصورة التي ستعرض بشكل مكبر -->
+    <img class="modal-content" id="modalImg">
+
+</div>
+
+<footer>
+
+    <!-- نص حقوق النشر -->
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+
+</footer>
+
+<script>
+
+// متغير مستوى التكبير
+let zoomLevel = 1;
+
+// متغير لمعرفة اللغة الحالية
+let isEnglish = false;
+
+// دالة تكبير المحتوى
+function zoomIn() {
+    zoomLevel += 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة تصغير المحتوى
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة قراءة النص الموجود في الصفحة بصوت
+function readText() {
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+    utterance.lang = isEnglish ? "en-US" : "ar-SA"; // تحديد لغة القراءة
+    speechSynthesis.speak(utterance);
+}
+
+// دالة تغيير لغة الموقع
+function toggleLang() {
+
+    isEnglish = !isEnglish;
+
+    const buttons = document.querySelectorAll("header nav button"); // أزرار القائمة
+    const main = document.getElementById("mainContent"); // محتوى الصفحة
+    const footer = document.getElementById("footerText"); // التذييل
+    const h1 = document.querySelector("header h1"); // العنوان الرئيسي
+    const h2s = main.querySelectorAll("h2"); // العناوين الفرعية
+
+    if (isEnglish) {
+
+        // تحويل الصفحة إلى اللغة الإنجليزية
+        document.documentElement.lang = "en";
+        document.title = "Gallery - Loving Homes";
+        h1.innerText = "Loving Homes - Gallery";
+
+        const enButtons = ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"];
+        buttons.forEach((btn,i)=> btn.innerText = enButtons[i]);
+
+        h2s[0].innerText = "Hotel Video";
+        h2s[1].innerText = "Dog Hotel Photos";
+
+        footer.innerText = "© 2026 Loving Homes - All rights reserved";
+
+    } else {
+
+        // إعادة اللغة العربية
+        document.documentElement.lang = "ar";
+        document.title = "لوفينغ هومز - المعرض";
+        h1.innerText = "لوفينغ هومز - المعرض";
+
+        const arButtons = ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"];
+        buttons.forEach((btn,i)=> btn.innerText = arButtons[i]);
+
+        h2s[0].innerText = "فيديو عن الفندق";
+        h2s[1].innerText = "صور فندق الكلاب";
+
+        footer.innerText = "© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+    }
+}
+
+// دالة فتح الصورة في نافذة كبيرة
+function openModal(src) {
+    document.getElementById("myModal").style.display = "block";
+    document.getElementById("modalImg").src = src;
+}
+
+// دالة إغلاق نافذة الصورة
+function closeModal() {
+    document.getElementById("myModal").style.display = "none";
+}
+
+</script>
+
+<!-- ربط ملف جافاسكربت خارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

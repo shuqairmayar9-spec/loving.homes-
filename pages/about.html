@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!-- تعريف نوع الصفحة بأنها HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم جميع الحروف واللغات -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الصفحة متجاوبة مع الهواتف والأجهزة المختلفة -->
+
+<title>من نحن - لوفينغ هومز</title>
+<!-- عنوان الصفحة الذي يظهر في المتصفح -->
+
+<style>
+
+/* تنسيق الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة المسافات الخارجية */
+    padding: 0; /* إزالة المسافات الداخلية */
+    line-height: 1.6; /* المسافة بين السطور */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* مسافة داخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق أزرار القائمة */
+nav button {
+    margin: 5px; /* المسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* تدوير الحواف */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* حركة انتقال */
+}
+
+/* تأثير عند مرور الماوس على الزر */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* تنسيق أدوات التفاعل (تكبير، تصغير، قراءة النص، تغيير اللغة) */
+.tools {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* تنسيق أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند المرور على الأزرار */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* تنسيق محتوى الصفحة */
+main {
+    text-align: center; /* توسيط المحتوى */
+    padding: 20px; /* مسافة داخلية */
+    transition: transform 0.3s; /* تأثير عند التكبير أو التصغير */
+}
+
+/* تنسيق التذييل أسفل الصفحة */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0077b6;
+    color: wheat;
+    margin-top: 30px;
+}
+
+/* إزالة النقاط من القائمة */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* تنسيق عناصر القائمة */
+ul li {
+    margin: 5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- عنوان الصفحة -->
+    <h1 id="pageTitle">لوفينغ هومز - من نحن</h1>
+
+    <!-- قائمة التنقل بين صفحات الموقع -->
+    <nav>
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- أدوات تفاعلية للموقع -->
+<div class="tools">
+    <button onclick="zoomIn()">تكبير المحتوى</button>
+    <button onclick="zoomOut()">تصغير المحتوى</button>
+    <button onclick="readText()">اقرأ النص</button>
+    <button onclick="toggleLang()">English/العربية</button>
+</div>
+
+<!-- المحتوى الرئيسي للصفحة -->
+<main id="mainContent">
+
+    <!-- قسم قصة الفندق -->
+    <h2 id="sectionStory">قصتنا</h2>
+
+    <p id="storyText">
+        لوفينغ هومز هو فندق فاخر للكلاب يقع في هونغ كونغ. هدفنا توفير بيئة مريحة وآمنة لكلبك مع مرافق حديثة وخدمة على مدار الساعة.
+        نقدم صالة للحلاقة ومنتجع وغرف مزودة بتدفئة/تبريد تحت الأرضية وتلفزيون، بالإضافة إلى مراعي خارجية آمنة وخدمات بيطرية متاحة 24 ساعة.
+    </p>
+
+    <!-- قسم فريق العمل -->
+    <h3 id="sectionTeam">فريقنا</h3>
+
+    <!-- قائمة بأعضاء الفريق -->
+    <ul>
+        <li id="teamVet">أطباء بيطريون متخصصون</li>
+        <li id="teamCare">فريق العناية بالكلاب</li>
+        <li id="teamTrainers">مدربون محترفون للأنشطة اليومية</li>
+    </ul>
+
+</main>
+
+<!-- تذييل الصفحة -->
+<footer>
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<script>
+
+let zoomLevel = 1; 
+// متغير لتحديد مستوى تكبير الصفحة
+
+let isEnglish = false; 
+// متغير لمعرفة اللغة الحالية (عربي أو إنجليزي)
+
+/* دالة تكبير المحتوى */
+function zoomIn() {
+    zoomLevel += 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+/* دالة تصغير المحتوى */
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+/* دالة قراءة النص الموجود في الصفحة بصوت */
+function readText() {
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+    utterance.lang = isEnglish ? "en-US" : "ar-SA";
+    speechSynthesis.speak(utterance);
+}
+
+/* دالة تغيير لغة الموقع بين العربية والإنجليزية */
+function toggleLang() {
+
+    isEnglish = !isEnglish;
+
+    const h1 = document.getElementById("pageTitle");
+    const h2 = document.getElementById("sectionStory");
+    const p = document.getElementById("storyText");
+    const h3 = document.getElementById("sectionTeam");
+
+    const liVet = document.getElementById("teamVet");
+    const liCare = document.getElementById("teamCare");
+    const liTrainers = document.getElementById("teamTrainers");
+
+    const buttons = document.querySelectorAll("header nav button");
+    const footer = document.getElementById("footerText");
+
+    if(isEnglish){
+
+        /* تحويل النصوص إلى الإنجليزية */
+        document.documentElement.lang = "en";
+        document.title = "About Us - Loving Homes";
+
+        h1.innerText = "Loving Homes - About Us";
+        h2.innerText = "Our Story";
+
+        p.innerText = "Loving Homes is a luxury dog hotel located in Hong Kong. Our goal is to provide a comfortable and safe environment for your dog with modern facilities and 24-hour service. We offer a grooming lounge, spa, rooms with underfloor heating/cooling and TV, plus secure outdoor areas and 24-hour veterinary services.";
+
+        h3.innerText = "Our Team";
+
+        liVet.innerText = "Specialized Veterinary Doctors";
+        liCare.innerText = "Dog Care Team";
+        liTrainers.innerText = "Professional Trainers for Daily Activities";
+
+        ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"]
+        .forEach((text,i)=>buttons[i].innerText=text);
+
+        footer.innerText = "© 2026 Loving Homes - All rights reserved";
+
+    } else {
+
+        /* إعادة النصوص إلى اللغة العربية */
+        document.documentElement.lang = "ar";
+        document.title = "من نحن - لوفينغ هومز";
+
+        h1.innerText = "لوفينغ هومز - من نحن";
+        h2.innerText = "قصتنا";
+
+        p.innerText = "لوفينغ هومز هو فندق فاخر للكلاب يقع في هونغ كونغ. هدفنا توفير بيئة مريحة وآمنة لكلبك مع مرافق حديثة وخدمة على مدار الساعة. نقدم صالة للحلاقة ومنتجع وغرف مزودة بتدفئة/تبريد تحت الأرضية وتلفزيون، بالإضافة إلى مراعي خارجية آمنة وخدمات بيطرية متاحة 24 ساعة.";
+
+        h3.innerText = "فريقنا";
+
+        liVet.innerText = "أطباء بيطريون متخصصون";
+        liCare.innerText = "فريق العناية بالكلاب";
+        liTrainers.innerText = "مدربون محترفون للأنشطة اليومية";
+
+        ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"]
+        .forEach((text,i)=>buttons[i].innerText=text);
+
+        footer.innerText = "© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+    }
+}
+
+</script>
+
+<!-- ربط ملف الجافاسكربت الخارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

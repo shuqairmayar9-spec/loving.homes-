@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- تعريف نوع الصفحة بأنها HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+<meta charset="UTF-8">
+<!-- دعم جميع الحروف واللغات -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الموقع متجاوب مع الهواتف والأجهزة المختلفة -->
+
+<title>نموذج الحجز - لوفينغ هومز</title>
+<!-- عنوان الصفحة الذي يظهر في المتصفح -->
+
+<style>
+
+/* تنسيق الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة المسافات الخارجية */
+    padding: 0; /* إزالة المسافات الداخلية */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: white; /* لون النص */
+    padding: 20px; /* مسافة داخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق أزرار التنقل */
+nav button {
+    margin: 5px; /* المسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر عند المرور */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* تدوير الحواف */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* حركة انتقال عند التفاعل */
+}
+
+/* تأثير عند مرور الماوس على الزر */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* تنسيق أدوات التفاعل مثل التكبير والتصغير */
+.tools {
+    text-align: center; /* توسيط الأدوات */
+    margin: 10px 0; /* مسافة أعلى وأسفل */
+}
+
+/* تنسيق أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند مرور الماوس على الأزرار */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* تنسيق الحاوية التي تحتوي نموذج الحجز */
+.container {
+    text-align: center; /* توسيط المحتوى */
+    padding: 20px; /* مسافة داخلية */
+    transition: transform 0.3s; /* تأثير عند التكبير أو التصغير */
+}
+
+/* تنسيق الحقول داخل النموذج */
+input, select, button {
+    margin: 5px 0; /* مسافة بين العناصر */
+    padding: 10px; /* حجم الحقل */
+    width: 250px; /* عرض الحقل */
+    border-radius: 5px; /* تدوير الحواف */
+    border: 1px solid #0077b6; /* لون الحدود */
+}
+
+/* تنسيق أزرار الإرسال وإعادة التعيين */
+button.btn {
+    width: 270px; /* عرض الزر */
+    background-color: #0077b6; /* لون الخلفية */
+    color: white; /* لون النص */
+    cursor: pointer; /* شكل المؤشر */
+    border: none; /* إزالة الحدود */
+    transition: 0.3s;
+}
+
+/* تأثير عند مرور الماوس على الأزرار */
+button.btn:hover {
+    background-color: #0096c7;
+}
+
+/* تنسيق التذييل أسفل الصفحة */
+footer {
+    text-align: center; /* توسيط النص */
+    padding: 20px; /* مسافة داخلية */
+    background-color: #0077b6; /* لون الخلفية */
+    color: white; /* لون النص */
+    margin-top: 30px; /* مسافة أعلى */
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- عنوان الموقع -->
+    <h1>لوفينغ هومز - نموذج الحجز</h1>
+
+    <!-- قائمة التنقل بين صفحات الموقع -->
+    <nav>
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- الحاوية الرئيسية التي تحتوي نموذج الحجز -->
+<div class="container" id="mainContent">
+
+    <!-- عنوان النموذج -->
+    <h2>نموذج طلب حجز</h2>
+
+    <!-- نموذج الحجز -->
+    <form id="bookingForm">
+
+        <!-- حقل إدخال اسم الكلب -->
+        <label id="labelDogName">اسم الكلب:</label><br>
+        <input type="text" required><br>
+
+        <!-- اختيار نوع الحزمة -->
+        <label id="labelPackage">نوع الحزمة:</label><br>
+        <select>
+            <option value="premium">المميزة</option>
+            <option value="classic">الكلاسيكية</option>
+            <option value="daily">اليومية</option>
+        </select><br>
+
+        <!-- زر إرسال الطلب -->
+        <button type="submit" class="btn" id="submitBtn">إرسال الطلب</button>
+
+        <!-- زر إعادة تعيين الحقول -->
+        <button type="reset" class="btn" id="resetBtn">إعادة تعيين</button>
+
+    </form>
+</div>
+
+<!-- تذييل الصفحة -->
+<footer>
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<!-- ربط ملف جافاسكربت الخارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

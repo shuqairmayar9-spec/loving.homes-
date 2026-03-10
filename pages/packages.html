@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+<meta charset="UTF-8">
+<!-- دعم الحروف العربية -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الصفحة متجاوبة مع الهواتف -->
+
+<title>الحزم - لوفينغ هومز</title>
+<!-- عنوان الصفحة في المتصفح -->
+
+<style>
+/* تنسيق جسم الصفحة */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون الخلفية */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة الهوامش */
+    padding: 0; /* إزالة الحشوة */
+    line-height: 1.6; /* المسافة بين الأسطر */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* المسافة الداخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق أزرار القائمة */
+nav button {
+    margin: 5px; /* مسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* حواف دائرية */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* تأثير عند المرور */
+}
+
+/* تغيير لون الزر عند مرور الفأرة */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* صندوق أدوات التفاعل */
+.tools {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تغيير لون الزر عند المرور */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* محتوى الصفحة */
+main {
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s; /* تأثير عند التكبير والتصغير */
+}
+
+/* تنسيق الجدول */
+table {
+    margin: 20px auto; /* توسيط الجدول */
+    border-collapse: collapse; /* دمج الحدود */
+    width: 90%; /* عرض الجدول */
+}
+
+/* حدود الجدول */
+table, th, td {
+    border: 1px solid #0077b6;
+}
+
+/* تنسيق الخلايا */
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+/* تذييل الصفحة */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0077b6;
+    color: wheat;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- عنوان الصفحة -->
+    <h1 id="pageTitle">لوفينغ هومز - الحزم</h1>
+
+    <!-- قائمة التنقل بين الصفحات -->
+    <nav>
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- أدوات التفاعل مع الموقع -->
+<div class="tools">
+
+    <!-- زر تكبير المحتوى -->
+    <button onclick="zoomIn()">تكبير المحتوى</button>
+
+    <!-- زر تصغير المحتوى -->
+    <button onclick="zoomOut()">تصغير المحتوى</button>
+
+    <!-- زر قراءة النص بصوت -->
+    <button onclick="readText()">اقرأ النص</button>
+
+    <!-- زر تغيير اللغة -->
+    <button onclick="toggleLang()">English/العربية</button>
+
+</div>
+
+<!-- المحتوى الرئيسي -->
+<main id="mainContent">
+
+    <!-- عنوان القسم -->
+    <h2 id="sectionPackages">الحزم المتاحة لكلابك</h2>
+
+    <!-- جدول الحزم -->
+    <table>
+
+        <!-- صف العناوين -->
+        <tr>
+            <th id="thPackage">الحزمة</th>
+            <th id="thFeatures">المميزات</th>
+            <th id="thActivities">الأنشطة اليومية</th>
+        </tr>
+
+        <!-- الحزمة المميزة -->
+        <tr>
+            <td id="pkgPremium">المميزة</td>
+            <td id="featPremium">مساحة عشب خاصة، تحديثات/صور يومية، مكافآت</td>
+            <td id="actPremium">4 مشي + 4 أنشطة</td>
+        </tr>
+
+        <!-- الحزمة الكلاسيكية -->
+        <tr>
+            <td id="pkgClassic">الكلاسيكية</td>
+            <td id="featClassic">حظيرة لعب داخلية، منطقة للاسترخاء، جلسة حلاقة وتنظيف</td>
+            <td id="actClassic">3 مشي + 3 أنشطة</td>
+        </tr>
+
+        <!-- الحزمة اليومية -->
+        <tr>
+            <td id="pkgDaily">اليوم</td>
+            <td id="featDaily">منطقة لعب خارجية، مسار رشاقة، حفر حفرة في الرمل</td>
+            <td id="actDaily">2 مشي يوميًا</td>
+        </tr>
+
+    </table>
+
+    <!-- ملاحظة حول الحزم الخاصة -->
+    <p id="customNote">
+        يمكن ترتيب حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الخاصة عن طريق الاتصال بنا.
+    </p>
+
+</main>
+
+<!-- تذييل الصفحة -->
+<footer>
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<script>
+
+// متغير للتحكم بدرجة التكبير
+let zoomLevel = 1;
+
+// متغير لمعرفة اللغة الحالية
+let isEnglish = false;
+
+// دالة تكبير المحتوى
+function zoomIn() {
+    zoomLevel += 0.1; // زيادة مستوى التكبير
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`; // تطبيق التكبير
+}
+
+// دالة تصغير المحتوى
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1; // تقليل التكبير مع حد أدنى
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة قراءة النص بصوت
+function readText() {
+
+    // إنشاء كائن لقراءة النص
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+
+    // تحديد اللغة
+    utterance.lang = isEnglish ? "en-US" : "ar-SA";
+
+    // تشغيل الصوت
+    speechSynthesis.speak(utterance);
+}
+
+// دالة تغيير اللغة
+function toggleLang() {
+
+    // عكس اللغة الحالية
+    isEnglish = !isEnglish;
+
+    // جلب عناصر الصفحة
+    const h1 = document.getElementById("pageTitle");
+    const h2 = document.getElementById("sectionPackages");
+    const footer = document.getElementById("footerText");
+
+    // عناوين الجدول
+    const tableHeaders = {
+        thPackage: document.getElementById("thPackage"),
+        thFeatures: document.getElementById("thFeatures"),
+        thActivities: document.getElementById("thActivities")
+    };
+
+    // بيانات الصفوف
+    const tableRows = {
+        pkgPremium: document.getElementById("pkgPremium"),
+        featPremium: document.getElementById("featPremium"),
+        actPremium: document.getElementById("actPremium"),
+        pkgClassic: document.getElementById("pkgClassic"),
+        featClassic: document.getElementById("featClassic"),
+        actClassic: document.getElementById("actClassic"),
+        pkgDaily: document.getElementById("pkgDaily"),
+        featDaily: document.getElementById("featDaily"),
+        actDaily: document.getElementById("actDaily")
+    };
+
+    // أزرار القائمة
+    const buttons = document.querySelectorAll("header nav button");
+
+    // في حالة اللغة الإنجليزية
+    if(isEnglish){
+
+        document.documentElement.lang = "en"; // تغيير لغة الصفحة
+        document.title = "Packages - Loving Homes"; // تغيير عنوان المتصفح
+
+        // تغيير النصوص
+        h1.innerText = "Loving Homes - Packages";
+        h2.innerText = "Available Packages for Your Dogs";
+        footer.innerText = "© 2026 Loving Homes - All rights reserved";
+
+        tableHeaders.thPackage.innerText = "Package";
+        tableHeaders.thFeatures.innerText = "Features";
+        tableHeaders.thActivities.innerText = "Daily Activities";
+
+        tableRows.pkgPremium.innerText = "Premium";
+        tableRows.featPremium.innerText = "Private lawn, daily updates/photos, rewards";
+        tableRows.actPremium.innerText = "4 Walks + 4 Activities";
+
+        tableRows.pkgClassic.innerText = "Classic";
+        tableRows.featClassic.innerText = "Indoor play pen, relaxation area, grooming session";
+        tableRows.actClassic.innerText = "3 Walks + 3 Activities";
+
+        tableRows.pkgDaily.innerText = "Daily";
+        tableRows.featDaily.innerText = "Outdoor play area, agility track, sand digging";
+        tableRows.actDaily.innerText = "2 Walks daily";
+
+        // تغيير أسماء أزرار القائمة
+        ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"].forEach((text,i)=>buttons[i].innerText=text);
+
+    } else {
+
+        // إعادة اللغة العربية
+        document.documentElement.lang = "ar";
+        document.title = "الحزم - لوفينغ هومز";
+
+        h1.innerText = "لوفينغ هومز - الحزم";
+        h2.innerText = "الحزم المتاحة لكلابك";
+        footer.innerText = "© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+
+        tableHeaders.thPackage.innerText = "الحزمة";
+        tableHeaders.thFeatures.innerText = "المميزات";
+        tableHeaders.thActivities.innerText = "الأنشطة اليومية";
+
+        tableRows.pkgPremium.innerText = "المميزة";
+        tableRows.featPremium.innerText = "مساحة عشب خاصة، تحديثات/صور يومية، مكافآت";
+        tableRows.actPremium.innerText = "4 مشي + 4 أنشطة";
+
+        tableRows.pkgClassic.innerText = "الكلاسيكية";
+        tableRows.featClassic.innerText = "حظيرة لعب داخلية، منطقة للاسترخاء، جلسة حلاقة وتنظيف";
+        tableRows.actClassic.innerText = "3 مشي + 3 أنشطة";
+
+        tableRows.pkgDaily.innerText = "اليوم";
+        tableRows.featDaily.innerText = "منطقة لعب خارجية، مسار رشاقة، حفر حفرة في الرمل";
+        tableRows.actDaily.innerText = "2 مشي يوميًا";
+
+        ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"].forEach((text,i)=>buttons[i].innerText=text);
+    }
+}
+
+</script>
+
+<!-- ربط ملف جافاسكربت خارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

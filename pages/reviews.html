@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند HTML5 -->
+
+<html lang="ar">
+<!-- تحديد اللغة العربية للصفحة -->
+
+<head>
+<meta charset="UTF-8">
+<!-- دعم الحروف العربية -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الصفحة متجاوبة مع جميع الأجهزة -->
+
+<title>الآراء والتعليقات - لوفينغ هومز</title>
+<!-- عنوان الصفحة -->
+
+<style>
+/* =================== */
+/* تنسيق الصفحة العام */
+/* =================== */
+
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النصوص */
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    padding: 0; /* إزالة الحشوة الافتراضية */
+    line-height: 1.6; /* ارتفاع الأسطر */
+}
+
+/* =================== */
+/* تنسيق رأس الصفحة */
+/* =================== */
+
+header {
+    background-color: #0077b6; /* لون خلفية الرأس */
+    color: wheat; /* لون النصوص في الرأس */
+    padding: 20px; /* الحشوة الداخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* =================== */
+/* تنسيق أزرار التنقل */
+/* =================== */
+
+nav button {
+    margin: 5px; /* مسافة حول كل زر */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* شكل المؤشر عند المرور */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* حواف دائرية للزر */
+    background-color: #0096c7; /* لون الخلفية */
+    color: white; /* لون النص */
+    transition: 0.3s; /* تأثير سلس عند المرور */
+}
+
+nav button:hover {
+    background-color: #00b4d8; /* تغيير لون الخلفية عند المرور */
+}
+
+/* =================== */
+/* أدوات التفاعل */
+/* =================== */
+
+.tools {
+    text-align: center; /* توسيط الأزرار */
+    margin: 10px 0; /* مسافة فوق وتحت */
+}
+
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6; /* حدود زرقاء */
+    border-radius: 5px; /* حواف دائرية */
+    background-color: #f0f0f0; /* لون الخلفية */
+    color: #0077b6; /* لون النص */
+    transition: 0.3s; /* تأثير سلس */
+}
+
+.tools button:hover {
+    background-color: #0077b6; /* تغيير الخلفية عند المرور */
+    color: white; /* تغيير النص عند المرور */
+}
+
+/* =================== */
+/* تنسيق المحتوى الرئيسي */
+/* =================== */
+
+main {
+    text-align: center; /* توسيط المحتوى */
+    padding: 20px; /* حشوة داخلية */
+    transition: transform 0.3s; /* تأثير سلس للتكبير والتصغير */
+}
+
+/* =================== */
+/* تنسيق التعليقات المعروضة */
+/* =================== */
+
+#reviewsContainer div {
+    border: 1px solid #333; /* حدود التعليق */
+    padding: 10px; /* حشوة داخلية */
+    margin: 10px 0; /* مسافة بين التعليقات */
+    border-radius: 5px; /* حواف دائرية */
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <!-- عنوان الصفحة -->
+    <h1 id="pageTitle">لوفينغ هومز - الآراء والتعليقات</h1>
+
+    <!-- قائمة التنقل -->
+    <nav>
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+</header>
+
+<!-- =================== -->
+<!-- أدوات التحكم بالمحتوى -->
+<!-- =================== -->
+
+<div class="tools">
+    <button onclick="zoomIn()">تكبير المحتوى</button>
+    <button onclick="zoomOut()">تصغير المحتوى</button>
+    <button onclick="readText()">اقرأ النص</button>
+    <button onclick="toggleLang()">English/العربية</button>
+</div>
+
+<!-- =================== -->
+<!-- المحتوى الرئيسي -->
+<!-- =================== -->
+
+<main id="mainContent">
+    <h2 id="reviewHeading">شاركنا رأيك</h2>
+
+    <!-- نموذج إدخال التعليقات -->
+    <form id="reviewForm" onsubmit="event.preventDefault(); submitReview();">
+        <input type="text" id="reviewName" placeholder="اسمك" required>
+        <textarea id="reviewComment" placeholder="تعليقك" required></textarea>
+        <button type="submit" id="submitBtn">أرسل تعليقك</button>
+    </form>
+
+    <!-- عرض التعليقات السابقة -->
+    <h3 id="prevReviews">التعليقات السابقة:</h3>
+    <div id="reviewsContainer"></div>
+</main>
+
+<!-- =================== -->
+<!-- التذييل -->
+<!-- =================== -->
+
+<footer>
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<script>
+// ===================
+// المتغيرات العامة
+// ===================
+let zoomLevel = 1; // مستوى التكبير
+let isEnglish = false; // حالة اللغة
+
+// ===================
+// دوال التكبير والتصغير
+// ===================
+function zoomIn() {
+    zoomLevel += 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// ===================
+// دالة قراءة النصوص بصوت
+// ===================
+function readText() {
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+    utterance.lang = isEnglish ? "en-US" : "ar-SA";
+    speechSynthesis.speak(utterance);
+}
+
+// ===================
+// دالة تبديل اللغة
+// ===================
+function toggleLang() {
+    isEnglish = !isEnglish; // تبديل اللغة
+    const h1 = document.getElementById("pageTitle");
+    const h2 = document.getElementById("reviewHeading");
+    const h3 = document.getElementById("prevReviews");
+    const footer = document.getElementById("footerText");
+    const buttons = document.querySelectorAll("header nav button");
+
+    if(isEnglish){
+        // إعدادات اللغة الإنجليزية
+        document.documentElement.lang="en";
+        document.title="Reviews - Loving Homes";
+        h1.innerText="Loving Homes - Reviews";
+        h2.innerText="Share Your Opinion";
+        h3.innerText="Previous Reviews:";
+        footer.innerText="© 2026 Loving Homes";
+        ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"].forEach((txt,i)=>buttons[i].innerText=txt);
+    } else {
+        // إعادة النصوص العربية
+        document.documentElement.lang="ar";
+        document.title="الآراء والتعليقات - لوفينغ هومز";
+        h1.innerText="لوفينغ هومز - الآراء والتعليقات";
+        h2.innerText="شاركنا رأيك";
+        h3.innerText="التعليقات السابقة:";
+        footer.innerText="© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+        ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"].forEach((txt,i)=>buttons[i].innerText=txt);
+    }
+}
+
+// ===================
+// دالة إرسال التعليقات وعرضها
+// ===================
+function submitReview() {
+    const name = document.getElementById('reviewName').value;
+    const comment = document.getElementById('reviewComment').value;
+    if(name && comment){
+        const container = document.getElementById('reviewsContainer'); // حاوية التعليقات
+        const div = document.createElement('div'); // إنشاء عنصر جديد للتعليق
+        div.innerHTML = `<strong>${name}</strong><p>${comment}</p>`; // ملء بيانات التعليق
+        container.appendChild(div); // إضافته للحاوية
+        alert(isEnglish?"Review submitted successfully!":"تم إرسال تعليقك بنجاح!");
+        document.getElementById('reviewForm').reset(); // إعادة ضبط النموذج
+    } else {
+        alert(isEnglish?"Please fill all fields!":"يرجى ملء جميع الحقول!");
+    }
+}
+</script>
+
+<!-- ربط ملف جافاسكربت خارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

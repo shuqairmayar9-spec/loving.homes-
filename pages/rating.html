@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم الحروف العربية داخل الصفحة -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الصفحة متجاوبة مع الهواتف -->
+
+<title>التقييمات - لوفينغ هومز</title>
+<!-- عنوان الصفحة في المتصفح -->
+
+<style>
+
+/* تنسيق جسم الصفحة */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون الخلفية */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة الهوامش */
+    padding: 0; /* إزالة الحشوة */
+    line-height: 1.6; /* المسافة بين الأسطر */
+}
+
+/* تصميم رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* المسافة الداخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* أزرار القائمة */
+nav button {
+    margin: 5px; /* مسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* حواف دائرية */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* تأثير عند المرور */
+}
+
+/* تغيير لون الزر عند مرور الفأرة */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* أدوات التحكم (التكبير - التصغير - الصوت - اللغة) */
+.tools {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند مرور الفأرة */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* المحتوى الرئيسي */
+main {
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s; /* تأثير عند التكبير والتصغير */
+}
+
+/* تصميم النجوم الخاصة بالتقييم */
+.rating {
+    display: flex;
+    flex-direction: row-reverse; /* ترتيب النجوم من اليمين لليسار */
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* إخفاء أزرار الراديو */
+.rating input { display: none; }
+
+/* تصميم النجوم */
+.rating label {
+    font-size: 35px;
+    color: #ccc; /* لون النجمة قبل التحديد */
+    cursor: pointer;
+}
+
+/* تغيير لون النجوم عند الاختيار */
+.rating input:checked ~ label { color: gold; }
+
+/* تغيير اللون عند المرور */
+.rating label:hover, .rating label:hover ~ label { color: gold; }
+
+/* صندوق عرض كل تقييم */
+.review-box {
+    background: #f0f8ff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* تذييل الصفحة */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0077b6;
+    color: wheat;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<!-- عنوان الصفحة -->
+<h1 id="pageTitle">تقييم العملاء</h1>
+
+<!-- قائمة التنقل بين صفحات الموقع -->
+<nav>
+    <button onclick="location.href='index.html'">الرئيسية</button>
+    <button onclick="location.href='about.html'">من نحن</button>
+    <button onclick="location.href='packages.html'">الحزم</button>
+    <button onclick="location.href='facilities.html'">المرافق</button>
+    <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+    <button onclick="location.href='contact.html'">اتصل بنا</button>
+    <button onclick="location.href='gallery.html'">المعرض</button>
+    <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+    <button onclick="location.href='rating.html'">التقييم</button>
+</nav>
+
+</header>
+
+<!-- أدوات التفاعل مع الموقع -->
+<div class="tools">
+
+<!-- زر تكبير المحتوى -->
+<button onclick="zoomIn()">تكبير المحتوى</button>
+
+<!-- زر تصغير المحتوى -->
+<button onclick="zoomOut()">تصغير المحتوى</button>
+
+<!-- زر قراءة النص بصوت -->
+<button onclick="readText()">اقرأ النص</button>
+
+<!-- زر تغيير اللغة -->
+<button onclick="toggleLang()">English/العربية</button>
+
+</div>
+
+<!-- المحتوى الرئيسي -->
+<main id="mainContent">
+
+<h2 id="reviewHeading">قيّم تجربتك معنا</h2>
+
+<!-- نموذج إدخال تقييم -->
+<form id="reviewForm">
+
+<!-- حقل إدخال الاسم -->
+<input type="text" id="name" placeholder="اسمك" required>
+
+<!-- حقل كتابة التعليق -->
+<textarea id="comment" placeholder="اكتب رأيك هنا..." required></textarea>
+
+<h3 id="starHeading">اختر التقييم</h3>
+
+<!-- نجوم التقييم -->
+<div class="rating">
+
+<input type="radio" name="star" id="star5" value="5"><label for="star5">★</label>
+<input type="radio" name="star" id="star4" value="4"><label for="star4">★</label>
+<input type="radio" name="star" id="star3" value="3"><label for="star3">★</label>
+<input type="radio" name="star" id="star2" value="2"><label for="star2">★</label>
+<input type="radio" name="star" id="star1" value="1"><label for="star1">★</label>
+
+</div>
+
+<!-- زر إرسال التقييم -->
+<button type="submit" id="submitBtn">إرسال التقييم</button>
+
+</form>
+
+<!-- قسم عرض تقييمات العملاء -->
+<h2 id="customerReviews">آراء العملاء</h2>
+
+<!-- هنا ستظهر التقييمات التي يضيفها المستخدم -->
+<div id="reviewsContainer"></div>
+
+</main>
+
+<footer>
+
+<!-- نص حقوق النشر -->
+<p id="footerText">© 2026 لوفينغ هومز</p>
+
+</footer>
+
+<script>
+
+// متغير لتحديد مستوى التكبير
+let zoomLevel = 1;
+
+// متغير لمعرفة اللغة الحالية
+let isEnglish = false;
+
+// دالة تكبير المحتوى
+function zoomIn() {
+    zoomLevel += 0.1; // زيادة التكبير
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة تصغير المحتوى
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1; // تقليل التكبير مع حد أدنى
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة قراءة النص بصوت
+function readText() {
+
+    // إنشاء كائن قراءة النص
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+
+    // تحديد لغة القراءة
+    utterance.lang = isEnglish ? "en-US" : "ar-SA";
+
+    // تشغيل الصوت
+    speechSynthesis.speak(utterance);
+}
+
+// دالة تغيير اللغة
+function toggleLang() {
+
+    isEnglish = !isEnglish; // تبديل اللغة
+
+    const h1 = document.getElementById("pageTitle");
+    const h2 = document.getElementById("reviewHeading");
+    const h3 = document.getElementById("starHeading");
+    const reviewSection = document.getElementById("customerReviews");
+    const footer = document.getElementById("footerText");
+
+    // الحصول على أزرار القائمة
+    const buttons = document.querySelectorAll("header nav button");
+
+    // في حالة اللغة الإنجليزية
+    if(isEnglish){
+
+        document.documentElement.lang="en";
+        document.title="Reviews - Loving Homes";
+
+        h1.innerText="Customer Reviews";
+        h2.innerText="Rate Your Experience";
+        h3.innerText="Select Rating";
+        reviewSection.innerText="Customer Opinions";
+        footer.innerText="© 2026 Loving Homes";
+
+        ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"].forEach((txt,i)=>buttons[i].innerText=txt);
+
+    } else {
+
+        // إعادة النصوص العربية
+        document.documentElement.lang="ar";
+        document.title="التقييمات - لوفينغ هومز";
+
+        h1.innerText="تقييم العملاء";
+        h2.innerText="قيّم تجربتك معنا";
+        h3.innerText="اختر التقييم";
+        reviewSection.innerText="آراء العملاء";
+        footer.innerText="© 2026 لوفينغ هومز";
+
+        ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"].forEach((txt,i)=>buttons[i].innerText=txt);
+    }
+}
+
+// عند إرسال التقييم
+document.getElementById("reviewForm").addEventListener("submit", function(e){
+
+    e.preventDefault(); // منع تحديث الصفحة
+
+    // جلب البيانات من النموذج
+    let name=document.getElementById("name").value;
+    let comment=document.getElementById("comment").value;
+
+    // معرفة النجمة المختارة
+    let stars=document.querySelector('input[name="star"]:checked');
+
+    // إذا لم يتم اختيار تقييم
+    if(!stars){
+        alert(isEnglish?"Please select a rating":"يرجى اختيار تقييم");
+        return;
+    }
+
+    // قيمة التقييم
+    let rating=stars.value;
+
+    // إنشاء صندوق تقييم جديد
+    let review=document.createElement("div");
+
+    review.className="review-box";
+
+    // إضافة محتوى التقييم
+    review.innerHTML=`<h3>${name}</h3><p>${"⭐".repeat(rating)}</p><p>${comment}</p>`;
+
+    // عرض التقييم في الصفحة
+    document.getElementById("reviewsContainer").appendChild(review);
+
+    // إعادة تعيين النموذج
+    document.getElementById("reviewForm").reset();
+});
+
+</script>
+
+<!-- ربط ملف جافاسكربت خارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

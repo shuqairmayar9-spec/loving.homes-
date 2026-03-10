@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- تعريف نوع الصفحة بأنها HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم جميع الحروف واللغات -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الموقع متجاوب مع الهواتف والأجهزة المختلفة -->
+
+<title>لوفينغ هومز - الصفحة الرئيسية</title>
+<!-- عنوان الصفحة الذي يظهر في المتصفح -->
+
+<style>
+
+/* تنسيق الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة المسافات الخارجية */
+    padding: 0; /* إزالة المسافات الداخلية */
+    line-height: 1.6; /* المسافة بين السطور */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* مسافة داخلية */
+}
+
+/* تنسيق عنوان الموقع */
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* تنسيق أزرار القائمة */
+nav button {
+    margin: 5px; /* المسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* تدوير الحواف */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* حركة عند التفاعل */
+}
+
+/* تأثير عند مرور الماوس على الأزرار */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* أدوات التفاعل (تكبير - تصغير - قراءة النص - تغيير اللغة) */
+.tools {
+    margin: 10px 0;
+}
+
+/* تنسيق أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند المرور على الأزرار */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* تنسيق المحتوى الرئيسي */
+main {
+    padding: 20px;
+    transition: transform 0.3s; /* تأثير التكبير والتصغير */
+}
+
+/* المسافة بين الأقسام */
+section {
+    margin-bottom: 20px;
+}
+
+/* إزالة النقاط من القائمة */
+section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* تنسيق عناصر القائمة */
+section ul li {
+    margin: 5px 0;
+}
+
+/* تنسيق التذييل أسفل الصفحة */
+footer {
+    background-color: #0077b6;
+    color: wheat;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- عنوان الموقع -->
+    <h1 id="pageTitle">لوفينغ هومز - الصفحة الرئيسية</h1>
+
+    <!-- أدوات التحكم التفاعلية -->
+    <div class="tools">
+
+        <!-- زر تكبير المحتوى -->
+        <button onclick="zoomIn()">تكبير +</button>
+
+        <!-- زر تصغير المحتوى -->
+        <button onclick="zoomOut()">تصغير -</button>
+
+        <!-- زر قراءة النص الموجود في الصفحة -->
+        <button onclick="readText()">🔊 استمع للنص</button>
+
+        <!-- زر تغيير اللغة بين العربية والإنجليزية -->
+        <button onclick="toggleLang()">🌐 English/العربية</button>
+
+    </div>
+
+    <!-- قائمة التنقل بين صفحات الموقع -->
+    <nav>
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- المحتوى الرئيسي للصفحة -->
+<main id="mainContent">
+
+    <!-- قسم الترحيب بالموقع -->
+    <section>
+
+        <h2 id="welcome">مرحبًا بكم في لوفينغ هومز</h2>
+
+        <p>أفضل فندق لكلابك في هونغ كونغ! مرافق ممتازة وخدمة على مدار 24 ساعة.</p>
+
+        <!-- زر حجز سريع -->
+        <button onclick="alert('تم الحجز! سيتم التواصل معك.')">احجز الآن</button>
+
+    </section>
+
+    <!-- قسم المرافق -->
+    <section>
+
+        <h3>مرافقنا</h3>
+
+        <!-- قائمة بالمرافق المتوفرة -->
+        <ul>
+            <li>صالة للحلاقة ومنتجع</li>
+            <li>غرف مزودة بتدفئة/تبريد تحت الأرضية وتلفزيون</li>
+            <li>خدمة التوصيل من وإلى المكان</li>
+            <li>مراعي خارجية آمنة</li>
+            <li>خدمات بيطرية 24 ساعة</li>
+            <li>مراقبة الحيوانات الأليفة وتمشية في الغابات وحظيرة لعب داخلية</li>
+        </ul>
+
+    </section>
+
+</main>
+
+<!-- تذييل الصفحة -->
+<footer>
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<script>
+
+let zoomLevel = 1; 
+// متغير لتحديد مستوى التكبير
+
+let isEnglish = false; 
+// متغير لمعرفة اللغة الحالية
+
+// =======================
+// التكبير والتصغير
+// =======================
+
+function zoomIn() {
+    zoomLevel += 0.1; 
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+function zoomOut() {
+    if(zoomLevel > 0.5) zoomLevel -= 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// =======================
+// قارئ النصوص
+// =======================
+
+function readText() {
+
+    const text = document.body.innerText; 
+    // جلب جميع النصوص الموجودة في الصفحة
+
+    const utterance = new SpeechSynthesisUtterance(text); 
+    // إنشاء كائن لتحويل النص إلى صوت
+
+    utterance.lang = isEnglish ? "en-US" : "ar-SA"; 
+    // تحديد لغة القراءة
+
+    speechSynthesis.speak(utterance); 
+    // تشغيل الصوت
+
+}
+
+// =======================
+// تغيير اللغة
+// =======================
+
+function toggleLang() {
+
+    isEnglish = !isEnglish;
+
+    const title = document.getElementById("pageTitle");
+    const welcome = document.getElementById("welcome");
+    const footer = document.getElementById("footerText");
+
+    const navButtons = [
+        document.getElementById("nav1"),
+        document.getElementById("nav2"),
+        document.getElementById("nav3"),
+        document.getElementById("nav4"),
+        document.getElementById("nav5"),
+        document.getElementById("nav6"),
+        document.getElementById("nav7"),
+        document.getElementById("nav8"),
+        document.getElementById("nav9")
+    ];
+
+    if(isEnglish){
+
+        // تحويل النصوص إلى الإنجليزية
+
+        document.documentElement.lang = "en";
+
+        title.innerText = "Loving Homes - Home";
+
+        welcome.innerText = "Welcome to Loving Homes";
+
+        footer.innerText = "© 2026 Loving Homes - All rights reserved";
+
+        ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"].forEach((text,i)=>{
+
+            navButtons[i].innerText = text;
+
+        });
+
+    } else {
+
+        // إعادة النصوص إلى العربية
+
+        document.documentElement.lang = "ar";
+
+        title.innerText = "لوفينغ هومز - الصفحة الرئيسية";
+        welcome.innerText = "مرحبًا بكم في لوفينغ هومز";
+        footer.innerText = "© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+        ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"].forEach((text,i)=>{
+
+            navButtons[i].innerText = text;
+
+        });
+
+    }
+
+}
+
+</script>
+
+<!-- ربط ملف الجافاسكربت الخارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>

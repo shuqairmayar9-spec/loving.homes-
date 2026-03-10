@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- تعريف نوع الصفحة بأنها HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم جميع الحروف واللغات مثل العربية -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- جعل الموقع متجاوب مع الهاتف والأجهزة المختلفة -->
+
+<title>اتصل بنا - لوفينغ هومز</title>
+<!-- عنوان الصفحة الذي يظهر في المتصفح -->
+
+<style>
+
+/* تنسيق الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif; /* نوع الخط */
+    background-color: #fff7e9; /* لون خلفية الصفحة */
+    color: #333; /* لون النص */
+    margin: 0; /* إزالة المسافات الخارجية */
+    padding: 0; /* إزالة المسافات الداخلية */
+    line-height: 1.6; /* المسافة بين السطور */
+}
+
+/* تنسيق رأس الصفحة */
+header {
+    background-color: #0077b6; /* لون الخلفية */
+    color: wheat; /* لون النص */
+    padding: 20px; /* مسافة داخلية */
+    text-align: center; /* توسيط النص */
+}
+
+/* تنسيق أزرار القائمة */
+nav button {
+    margin: 5px; /* المسافة بين الأزرار */
+    padding: 10px 15px; /* حجم الزر */
+    cursor: pointer; /* تغيير شكل المؤشر عند المرور */
+    border: none; /* إزالة الحدود */
+    border-radius: 5px; /* تدوير حواف الزر */
+    background-color: #0096c7; /* لون الزر */
+    color: white; /* لون النص */
+    transition: 0.3s; /* تأثير الحركة */
+}
+
+/* تأثير عند مرور الماوس على الزر */
+nav button:hover {
+    background-color: #00b4d8;
+}
+
+/* تنسيق المحتوى الرئيسي */
+main {
+    text-align: center; /* توسيط المحتوى */
+    padding: 10px;
+    transition: transform 0.3s; /* تأثير التكبير والتصغير */
+}
+
+/* أدوات التحكم في الصفحة */
+.tools {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* أزرار الأدوات */
+.tools button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #0077b6;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    color: #0077b6;
+    transition: 0.3s;
+}
+
+/* تأثير عند مرور الماوس على الأزرار */
+.tools button:hover {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* تنسيق نموذج الحجز */
+form {
+    display: flex; /* ترتيب العناصر بشكل عمودي */
+    flex-direction: column;
+    align-items: center; /* توسيط العناصر */
+    gap: 10px; /* المسافة بين الحقول */
+    margin-top: 20px;
+}
+
+/* تنسيق حقول الإدخال */
+input, select, textarea, button[type="submit"] {
+    padding: 10px;
+    width: 300px;
+    border-radius: 5px;
+    border: 1px solid #0077b6;
+}
+
+/* زر إرسال الحجز */
+button[type="submit"] {
+    background-color: #0077b6;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+/* تأثير عند المرور على زر الإرسال */
+button[type="submit"]:hover {
+    background-color: #0096c7;
+}
+
+/* تنسيق التذييل */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0077b6;
+    color: wheat;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>لوفينغ هومز - اتصل بنا</h1>
+    <!-- عنوان الصفحة -->
+
+    <nav>
+        <!-- أزرار التنقل بين صفحات الموقع -->
+        <button onclick="location.href='index.html'">الرئيسية</button>
+        <button onclick="location.href='about.html'">من نحن</button>
+        <button onclick="location.href='packages.html'">الحزم</button>
+        <button onclick="location.href='facilities.html'">المرافق</button>
+        <button onclick="location.href='faq.html'">الأسئلة الشائعة</button>
+        <button onclick="location.href='contact.html'">اتصل بنا</button>
+        <button onclick="location.href='gallery.html'">المعرض</button>
+        <button onclick="location.href='reviews.html'">الآراء والتعليقات</button>
+        <button onclick="location.href='rating.html'">التقييم</button>
+    </nav>
+
+</header>
+
+<!-- أدوات تفاعلية للموقع -->
+<div class="tools">
+    <button onclick="zoomIn()">تكبير المحتوى</button>
+    <button onclick="zoomOut()">تصغير المحتوى</button>
+    <button onclick="readText()">اقرأ النص</button>
+    <button onclick="toggleLang()">English/العربية</button>
+</div>
+
+<!-- محتوى الصفحة -->
+<main id="mainContent">
+
+    <h2>احجز الآن</h2>
+    <!-- عنوان قسم الحجز -->
+
+    <!-- نموذج الحجز -->
+    <form id="bookingForm">
+
+        <!-- إدخال اسم المستخدم -->
+        <input type="text" id="name" placeholder="اسمك" required>
+
+        <!-- إدخال البريد الإلكتروني -->
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+
+        <!-- إدخال رقم الهاتف -->
+        <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+
+        <!-- اختيار نوع الحزمة -->
+        <select id="package" required>
+            <option value="">اختر الحزمة</option>
+            <option value="premium">المميزة</option>
+            <option value="classic">الكلاسيكية</option>
+            <option value="daily">اليوم</option>
+        </select>
+
+        <!-- رسالة إضافية -->
+        <textarea id="message" placeholder="رسالة إضافية"></textarea>
+
+        <!-- زر إرسال الحجز -->
+        <button type="submit">أرسل الحجز</button>
+
+    </form>
+
+</main>
+
+<footer>
+    <!-- نص حقوق النشر -->
+    <p id="footerText">© 2026 لوفينغ هومز - كل الحقوق محفوظة</p>
+</footer>
+
+<script>
+
+// متغير مستوى التكبير
+let zoomLevel = 1;
+
+// متغير لمعرفة اللغة الحالية
+let isEnglish = false;
+
+// دالة تكبير المحتوى
+function zoomIn() {
+    zoomLevel += 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة تصغير المحتوى
+function zoomOut() {
+    if (zoomLevel > 0.5) zoomLevel -= 0.1;
+    document.getElementById("mainContent").style.transform = `scale(${zoomLevel})`;
+}
+
+// دالة قراءة النص الموجود في الصفحة بصوت
+function readText() {
+    const utterance = new SpeechSynthesisUtterance(document.body.innerText);
+    utterance.lang = isEnglish ? "en-US" : "ar-SA"; // تحديد اللغة
+    speechSynthesis.speak(utterance);
+}
+
+// دالة تغيير لغة الموقع بين العربية والإنجليزية
+function toggleLang() {
+
+    isEnglish = !isEnglish;
+
+    const buttons = document.querySelectorAll("header nav button"); // أزرار القائمة
+    const main = document.getElementById("mainContent"); // محتوى الصفحة
+    const footer = document.getElementById("footerText"); // التذييل
+    const h1 = document.querySelector("header h1"); // العنوان الرئيسي
+    const h2 = main.querySelector("h2"); // العنوان الفرعي
+
+    if(isEnglish){
+
+        // تحويل الموقع إلى الإنجليزية
+        document.documentElement.lang = "en";
+        document.title = "Contact Us - Loving Homes";
+
+        h1.innerText = "Loving Homes - Contact Us";
+        h2.innerText = "Book Now";
+
+        // ترجمة أزرار القائمة
+        buttons.forEach((btn,i)=>{
+            ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"][i] && (btn.innerText = ["Home","About Us","Packages","Facilities","FAQ","Contact Us","Gallery","Reviews","Rating"][i]);
+        });
+
+        // ترجمة حقول النموذج
+        main.querySelector("#name").placeholder = "Your Name";
+        main.querySelector("#email").placeholder = "Email";
+        main.querySelector("#phone").placeholder = "Phone";
+
+        main.querySelector("#package option[value='']").innerText = "Choose Package";
+        main.querySelector("#package option[value='premium']").innerText = "Premium";
+        main.querySelector("#package option[value='classic']").innerText = "Classic";
+        main.querySelector("#package option[value='daily']").innerText = "Daily";
+
+        main.querySelector("#message").placeholder = "Additional Message";
+        main.querySelector("button[type='submit']").innerText = "Send Booking";
+
+        footer.innerText = "© 2026 Loving Homes - All rights reserved";
+
+    } else {
+
+        // إعادة اللغة العربية
+        document.documentElement.lang = "ar";
+        document.title = "اتصل بنا - لوفينغ هومز";
+
+        h1.innerText = "لوفينغ هومز - اتصل بنا";
+        h2.innerText = "احجز الآن";
+
+        buttons.forEach((btn,i)=>{
+            ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"][i] && (btn.innerText = ["الرئيسية","من نحن","الحزم","المرافق","الأسئلة الشائعة","اتصل بنا","المعرض","الآراء والتعليقات","التقييم"][i]);
+        });
+
+        // إعادة النص العربي لحقول النموذج
+        main.querySelector("#name").placeholder = "اسمك";
+        main.querySelector("#email").placeholder = "البريد الإلكتروني";
+        main.querySelector("#phone").placeholder = "رقم الهاتف";
+
+        main.querySelector("#package option[value='']").innerText = "اختر الحزمة";
+        main.querySelector("#package option[value='premium']").innerText = "المميزة";
+        main.querySelector("#package option[value='classic']").innerText = "الكلاسيكية";
+        main.querySelector("#package option[value='daily']").innerText = "اليوم";
+
+        main.querySelector("#message").placeholder = "رسالة إضافية";
+        main.querySelector("button[type='submit']").innerText = "أرسل الحجز";
+
+        footer.innerText = "© 2026 لوفينغ هومز - كل الحقوق محفوظة";
+    }
+}
+
+// منع إعادة تحميل الصفحة عند إرسال النموذج
+// ومحاكاة إرسال الحجز برسالة تنبيه
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+    e.preventDefault(); // منع إعادة تحميل الصفحة
+
+    alert(isEnglish ? "Booking sent! We will contact you." : "تم إرسال الحجز! سيتم التواصل معك.");
+
+});
+
+</script>
+
+<!-- ربط ملف جافاسكربت خارجي -->
+<script src="script1.js"></script>
+
+</body>
+</html>
